@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastelería Castillo - Boutique del Pan</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <img src="images/logo.png" alt="Pastelería Castillo">
+                </div>
+
+                <button class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="nav-menu" id="navMenu">
+                    <a href="#productos" class="nav-link">Productos</a>
+                    <div class="nav-dropdown">
+                        <button class="dropdown-btn" id="productosBtn">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content" id="productosDropdown">
+                            <h3>Tartas</h3>
+                            <a href="#cumples">- Cumples</a>
+                            <a href="#bodas">- Bodas</a>
+                            <a href="#set-munecos">- Set Muñecos</a>
+                            <a href="#obleas">- Obleas</a>
+
+                            <h3>Pan</h3>
+                            <a href="#candeal">- Candeal</a>
+                            <a href="#redondos">- Redondos</a>
+
+                            <h3>Otros</h3>
+                            <a href="#bolleria">- Bollería</a>
+                            <a href="#pasteles">- Pasteles</a>
+                            <a href="#miniboleria">- Minibolería</a>
+                        </div>
+                    </div>
+
+                    <a href="#impresiones" class="nav-link">Impresiones comestibles</a>
+                    <a href="#nosotros-obradores" class="nav-link">Nosotros y nuestros obradores</a>
+                    <a href="#contacto" class="nav-link">Contacto</a>
+                    <a href="#mi-cuenta" class="nav-link">Mi Cuenta</a>
+
+                    <div class="nav-icons">
+                        <a href="#carrito" class="icon-link" title="Carrito">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Banner Logo Section -->
+    <section class="banner-logo">
+        <img src="images/logo.png" alt="Pastelería Castillo Banner" class="banner-image">
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bienvenido a Pastelería Castillo</h1>
+            <p>Boutique del Pan con tradición y calidad</p>
+            <a href="#productos" class="btn btn-primary">Explorar Productos</a>
+        </div>
+    </section>
+
+    <!-- Productos Section -->
+    <section id="productos" class="productos">
+        <div class="container">
+            <h2>Nuestros Productos</h2>
+
+            <!-- Tartas -->
+            <div class="category">
+                <h3><i class="fas fa-birthday-cake"></i> Tartas</h3>
+                <div class="product-grid">
+                    <div class="product-card" id="cumples">
+                        <div class="product-image">
+                            <i class="fas fa-cake-candles"></i>
+                        </div>
+                        <h4>Cumpleaños</h4>
+                        <p>Tartas personalizadas para celebrar</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+
+                    <div class="product-card" id="bodas">
+                        <div class="product-image">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <h4>Bodas</h4>
+                        <p>Elegantes tartas para bodas</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+
+                    <div class="product-card" id="set-munecos">
+                        <div class="product-image">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h4>Set Muñecos</h4>
+                        <p>Tartas con figuras de muñecos</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+
+                    <div class="product-card" id="obleas">
+                        <div class="product-image">
+                            <i class="fas fa-cookie"></i>
+                        </div>
+                        <h4>Obleas</h4>
+                        <p>Obleas frescas y deliciosas</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pan -->
+            <div class="category">
+                <h3><i class="fas fa-bread-slice"></i> Pan</h3>
+                <div class="product-grid">
+                    <div class="product-card" id="candeal">
+                        <div class="product-image">
+                            <i class="fas fa-wheat-awn"></i>
+                        </div>
+                        <h4>Pan Candeal</h4>
+                        <p>Pan candeal tradicional</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+
+                    <div class="product-card" id="redondos">
+                        <div class="product-image">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <h4>Panes Redondos</h4>
+                        <p>Panes redondos de calidad</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Otros productos -->
+            <div class="category">
+                <h3><i class="fas fa-store"></i> Otros Productos</h3>
+                <div class="product-grid">
+                    <div class="product-card" id="bolleria">
+                        <div class="product-image">
+                            <i class="fas fa-croissant"></i>
+                        </div>
+                        <h4>Bollería</h4>
+                        <p>Variedad de bollería fresca</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+
+                    <div class="product-card" id="pasteles">
+                        <div class="product-image">
+                            <i class="fas fa-cupcake"></i>
+                        </div>
+                        <h4>Pasteles</h4>
+                        <p>Deliciosos pasteles artesanales</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+
+                    <div class="product-card" id="impresiones">
+                        <div class="product-image">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4>Impresiones Comestibles</h4>
+                        <p>Decoraciones personalizadas comestibles</p>
+                        <button class="btn-producto">Ver detalles</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nosotros y nuestros obradores -->
+    <section id="nosotros-obradores" class="nosotros-obradores">
+        <div class="container">
+            <h2>Nosotros y nuestros obradores</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Pastelería Castillo</h3>
+                    <p>Con una tradición que se remonta a muchos años, Pastelería Castillo es sinónimo de calidad, dedicación y sabor auténtico.</p>
+                    <p>Nuestros productos se elaboran con los mejores ingredientes, siguiendo métodos artesanales que garantizan la máxima calidad en cada bocado.</p>
+                    <p>Somos especialistas en tartas personalizadas, pan artesanal y una amplia variedad de productos de panadería y pastelería.</p>
+                </div>
+                <div class="about-features">
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Productos Artesanales</h4>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Ingredientes de Calidad</h4>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Tartas Personalizadas</h4>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Entrega Rápida</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Ubicación</h4>
+                            <p>Av. Reyes Católicos, 25, posterior, 28803 Alcalá de Henares, Madrid</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>+34 918 80 51 04</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>boutiquecastillo@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horario</h4>
+                            <p>Lunes a Viernes: 8:00 a 14:30 y de 17:00 a 20:00</p>
+                            <p>Sábado y Domingo: 8:00 a 14:30</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contacto-form">
+                    <input type="text" placeholder="Tu nombre" required>
+                    <input type="email" placeholder="Tu email" required>
+                    <textarea placeholder="Tu mensaje" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mi Cuenta -->
+    <section id="mi-cuenta" class="mi-cuenta">
+        <div class="container">
+            <h2>Mi Cuenta</h2>
+            <div class="cuenta-options">
+                <div class="cuenta-card">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Registro</h3>
+                    <p>Crea una nueva cuenta</p>
+                    <button class="btn btn-outline">Registrarse</button>
+                </div>
+
+                <div class="cuenta-card">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <h3>Iniciar Sesión</h3>
+                    <p>Accede a tu cuenta</p>
+                    <button class="btn btn-outline">Entrar</button>
+                </div>
+
+                <div class="cuenta-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Mis Deseos</h3>
+                    <p>Tu lista de favoritos</p>
+                    <button class="btn btn-outline">Ver Deseos</button>
+                </div>
+
+                <div class="cuenta-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Carrito de Compra</h3>
+                    <p>Tus productos seleccionados</p>
+                    <button class="btn btn-outline">Ver Carrito</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Pastelería Castillo</h4>
+                    <p>Boutique del Pan con tradición y calidad</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#impresiones">Impresiones comestibles</a></li>
+                        <li><a href="#nosotros-obradores">Nosotros y nuestros obradores</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Redes Sociales</h4>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pastelería Castillo. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
