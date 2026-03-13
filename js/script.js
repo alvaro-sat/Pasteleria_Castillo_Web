@@ -202,6 +202,102 @@ document.querySelectorAll('.cuenta-card button').forEach(btn => {
 });
 
 // ==========================================
+// CARGA DINÁMICA DE PRODUCTOS DESDE JSON
+// ==========================================
+async function loadProducts() {
+    try {
+        console.log('Cargando productos desde API...');
+        const response = await fetch('http://localhost:3000/api/products');
+        console.log('Respuesta:', response);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        console.log('Datos cargados:', data);
+        
+        // Cargar productos de Pan
+        const panGrid = document.querySelector('#pan-category .product-grid');
+        if (panGrid && data.pan) {
+            panGrid.innerHTML = '';
+            data.pan.forEach(product => {
+                const productCard = createProductCard(product);
+                panGrid.appendChild(productCard);
+            });
+        }
+        
+        // Cargar productos de Bollería
+        const bolleriaGrid = document.querySelector('#bolleria-category .product-grid');
+        if (bolleriaGrid && data.bolleria) {
+            bolleriaGrid.innerHTML = '';
+            data.bolleria.forEach(product => {
+                const productCard = createProductCard(product);
+                bolleriaGrid.appendChild(productCard);
+            });
+        }
+        
+        // Cargar productos de Postres
+        const postresGrid = document.querySelector('#postres-category .product-grid');
+        if (postresGrid && data.postres) {
+            postresGrid.innerHTML = '';
+            data.postres.forEach(product => {
+                const productCard = createProductCard(product);
+                postresGrid.appendChild(productCard);
+            });
+        }
+        
+        // Re-inicializar eventos del carrito para los nuevos productos
+        initializeCartEvents();
+        
+    } catch (error) {
+        console.error('Error cargando productos:', error);
+        // Mostrar mensaje de error en la página
+        const productosSection = document.querySelector('#productos');
+        if (productosSection) {
+            productosSection.innerHTML += '<p style="color: red; text-align: center;">Error cargando productos. Revisa la consola para más detalles.</p>';
+        }
+    }
+}
+
+function createProductCard(product) {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.id = product.id;
+    
+    card.innerHTML = `
+        <div class="product-image">
+            <i class="${product.icon}"></i>
+        </div>
+        <h4>${product.name}</h4>
+        <p>Precio: ${product.price}</p>
+        <button class="btn-producto">Ver detalles</button>
+    `;
+    
+    return card;
+}
+
+function initializeCartEvents() {
+    document.querySelectorAll('.btn-producto').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            cartCount++;
+            updateCartCount();
+            
+            // Animación visual
+            btn.textContent = 'Agregado!';
+            btn.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                btn.textContent = 'Ver detalles';
+                btn.style.transform = 'scale(1)';
+            }, 1500);
+        });
+    });
+}
+
+// Cargar productos cuando se carga la página
+document.addEventListener('DOMContentLoaded', loadProducts);
+
+// ==========================================
 // RESPONSIVE - Ajustar altura del header en móvil
 // ==========================================
 window.addEventListener('resize', () => {
